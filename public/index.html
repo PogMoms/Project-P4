@@ -1,0 +1,380 @@
+﻿<!DOCTYPE html>
+
+<!-- Geeft aan dat dit een HTML5 document is -->
+<html lang="en">
+
+<head>
+
+    <!-- Ondersteunt speciale tekens -->
+    <meta charset="UTF-8">
+
+    <!-- Compatibiliteit met oudere browsers -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Zorgt voor goede weergave op mobiele apparaten -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titel van de homepage -->
+    <title>Spotify - Home</title>
+
+    <!-- CSS voor navigatiebalk -->
+    <link href="Navbar.css" rel="stylesheet">
+
+    <!-- CSS voor homepagina -->
+    <link href="Home.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Navigatiebalk -->
+    <nav class="navbar">
+
+        <ul class="navbar-nav">
+
+            <!-- Spotify logo -->
+            <li class="logo">
+
+                <a class="nav-link" href="./index.html">
+
+                    <img src="Resources/spotify.png" alt="Spotify">
+
+                    <span class="link-text">Spotify</span>
+
+                </a>
+
+            </li>
+
+            <!-- Home knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./index.html">
+
+                    <img src="icons/home.svg" alt="Home">
+
+                    <span class="link-text">Home</span>
+
+                </a>
+
+            </li>
+
+            <!-- Library knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./Library.html">
+
+                    <img src="icons/library.svg" alt="Library">
+
+                    <span class="link-text">Library</span>
+
+                </a>
+
+            </li>
+
+            <!-- Wrapped knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./Wrapped.html">
+
+                    <img src="icons/about.svg" alt="Wrapped">
+
+                    <span class="link-text">Wrapped</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <!-- Introductiesectie bovenaan de pagina -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <!-- Korte slogan -->
+                <p class="hero-label">
+                    MUSIC FOR EVERY MOMENT
+                </p>
+
+                <!-- Hoofdtitel -->
+                <h1>
+                    Discover Your Next
+                    Favorite Song
+                </h1>
+
+                <!-- Beschrijving van de website -->
+                <p class="hero-text">
+                    Explore artists, playlists, genres and
+                    trending tracks from around the world.
+                </p>
+
+                <!-- Actieknoppen -->
+                <div class="hero-buttons">
+
+                    <!-- Link naar muziekbibliotheek -->
+                    <a href="Library.html" class="primary-btn">
+                        Explore Music
+                    </a>
+
+                    <!-- Link naar Wrapped pagina -->
+                    <a href="./Wrapped.html" class="secondary-btn">
+                        View Wrapped
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Statistieken -->
+        <section class="stats">
+
+            <!-- Totaal aantal nummers -->
+            <div class="stat-card">
+
+                <h2>70+</h2>
+
+                <span>Songs</span>
+
+            </div>
+
+            <!-- Totaal aantal artiesten -->
+            <div class="stat-card">
+
+                <h2>18</h2>
+
+                <span>Artists</span>
+
+            </div>
+
+            <!-- Totaal aantal genres -->
+            <div class="stat-card">
+
+                <h2>12</h2>
+
+                <span>Genres</span>
+
+            </div>
+
+            <!-- Gratis gebruik -->
+            <div class="stat-card">
+
+                <h2>100%</h2>
+
+                <span>Free</span>
+
+            </div>
+
+        </section>
+
+        <!-- Uitgelichte artiest -->
+        <section class="section">
+
+            <h2 class="section-title">
+                Featured Artist
+            </h2>
+
+            <div class="featured-artist">
+
+                <!-- Afbeelding van artiest -->
+                <div class="artist-image">
+
+                    <img src="covers/Starboy - The Weeknd.jpg" alt="The Weeknd">
+
+                </div>
+
+                <div class="artist-content">
+
+                    <!-- Label -->
+                    <span class="artist-tag">
+                        Artist Of The Month
+                    </span>
+
+                    <!-- Naam artiest -->
+                    <h1>The Weeknd</h1>
+
+                    <!-- Beschrijving artiest -->
+                    <p>
+                        One of the most streamed artists in the world.
+                        Dive into Starboy, Blinding Lights,
+                        Die For You and more.
+                    </p>
+
+                    <!-- Luisterknop -->
+                    <a href="./Library.html" class="play-btn">
+                       ▶ Listen Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Trending nummers -->
+        <section class="section" id="trending">
+
+            <h2 class="section-title">
+                Trending Songs
+            </h2>
+
+            <div class="song-grid">
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Blinding Lights - The Weeknd.jpg" alt="">
+
+                    <h3>Blinding Lights</h3>
+
+                    <p>The Weeknd</p>
+
+                </div>
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Starboy - The Weeknd.jpg" alt="">
+
+                    <h3>Starboy</h3>
+
+                    <p>The Weeknd</p>
+
+                </div>
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Die For You-TheWeeknd.jpg" alt="">
+
+                    <h3>Die For You</h3>
+
+                    <p>The Weeknd</p>
+
+                </div>
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Afsanay-Young Stunners.jpg" alt="">
+
+                    <h3>Afsanay</h3>
+
+                    <p>Young Stunners</p>
+
+                </div>
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Levitating-Dua Lipa.jpg" alt="">
+
+                    <h3>Levitating</h3>
+
+                    <p>Dua Lipa</p>
+
+                </div>
+
+                <!-- Trending nummer -->
+                <div class="song-card">
+
+                    <img src="covers/Closer-The Chainsmokers.jpg" alt="">
+
+                    <h3>Closer</h3>
+
+                    <p>The Chainsmokers</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Overzicht van populairste artiesten -->
+        <section class="section">
+
+            <h2 class="section-title">
+                Top Artists
+            </h2>
+
+            <div class="artists-grid">
+
+                <!-- Artiestkaart -->
+                <div class="artist-card">
+                    <h3>The Weeknd</h3>
+                </div>
+
+                <div class="artist-card">
+                    <h3>Young Stunners</h3>
+                </div>
+
+                <div class="artist-card">
+                    <h3>Dua Lipa</h3>
+                </div>
+
+                <div class="artist-card">
+                    <h3>Charlie Puth</h3>
+                </div>
+
+                <div class="artist-card">
+                    <h3>Billie Eilish</h3>
+                </div>
+
+                <div class="artist-card">
+                    <h3>Coldplay</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Recent afgespeelde nummers -->
+        <section class="section">
+
+            <h2 class="section-title">
+                Recently Played
+            </h2>
+
+            <!-- Hier worden recent afgespeelde nummers geladen -->
+            <div
+                class="recent-container"
+                id="recentContainer"
+            >
+            </div>
+
+        </section>
+
+        <!-- Call To Action sectie -->
+        <section class="cta">
+
+            <!-- Titel -->
+            <h1>
+                Ready To See Your Year In Music?
+            </h1>
+
+            <!-- Beschrijving -->
+            <p>
+                Discover your listening personality,
+                top artists and favourite songs.
+            </p>
+
+            <!-- Link naar Wrapped -->
+            <a href="./Wrapped.html" class="cta-btn">
+                Open Spotify Wrapped
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript voor Home pagina -->
+    <script src="Home.js"></script>
+
+</body>
+
+</html>

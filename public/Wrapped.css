@@ -1,0 +1,1037 @@
+
+:root {
+    --spotify-green: #1db954;
+    --spotify-purple: #7c3aed;
+    --spotify-pink: #ec4899;
+    --spotify-blue: #3b82f6;
+    --card-bg: rgba(255,255,255,0.06);
+    --card-border: rgba(255,255,255,0.1);
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #141418 0%,
+        #1c1c25 25%,
+        #23232e 50%,
+        #121212 100%
+    );
+    color: white;
+    overflow-x: hidden;
+}
+
+main {
+    margin-left: 5rem;
+    padding: 0;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(
+        circle,
+        rgba(29,185,84,0.2),
+        transparent 70%
+    );
+    animation: pulse 8s infinite;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.year {
+    letter-spacing: 4px;
+    color: var(--spotify-green);
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    margin: 1rem 0;
+}
+
+.hero-subtitle {
+    max-width: 700px;
+    margin: auto;
+    opacity: 0.8;
+    font-size: 1.2rem;
+}
+
+.hero-btn {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 100px;
+    background: var(--spotify-green);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    transform: scale(1.08);
+}
+
+/* OVERVIEW */
+
+.overview {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 2rem;
+
+    padding: 3rem;
+
+    max-width: 1000px;
+
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    text-align: center;
+    padding: 2rem;
+}
+
+.stat-card h2 {
+    font-size: 3rem;
+    margin: 0;
+    color: var(--spotify-green);
+}
+
+.stat-card span {
+    opacity: 0.8;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 5rem 3rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+.section-title-share {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* ARTIST */
+
+.artist-showcase {
+    display: grid;
+    grid-template-columns: 400px 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.artist-image img {
+    width: 100%;
+    border-radius: 25px;
+    box-shadow: 0 0 40px rgba(29,185,84,0.3);
+}
+
+.artist-details h1 {
+    font-size: 4rem;
+    margin: 1rem 0;
+}
+
+.artist-details p {
+    opacity: 0.8;
+}
+
+.artist-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.artist-stats div {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 15px;
+    min-width: 120px;
+}
+
+.artist-stats strong {
+    display: block;
+    font-size: 2rem;
+}
+.top-artist-card {
+
+    display: grid;
+    grid-template-columns: 350px 1fr;
+
+    gap: 3rem;
+
+    align-items: center;
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--card-border);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 30px;
+
+    padding: 2rem;
+}
+
+.top-artist-image {
+
+    width: 100%;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 40px rgba(29,185,84,.25);
+
+    object-fit: cover;
+}
+
+.top-artist-info h1 {
+
+    font-size: 4rem;
+
+    margin: 1rem 0;
+}
+
+.artist-tag {
+
+    color: var(--spotify-green);
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.artist-stat-box {
+
+    display: inline-block;
+
+    margin-top: 2rem;
+
+    padding: 1rem 1.5rem;
+
+    background: rgba(255,255,255,.05);
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 20px;
+}
+
+.stat-label {
+
+    display: block;
+
+    opacity: .7;
+
+    margin-bottom: .5rem;
+}
+
+#topArtistFollowers {
+
+    font-size: 2rem;
+
+    color: var(--spotify-green);
+}
+/* SONGS */
+.song-filter {
+
+    display: flex;
+
+    gap: 1rem;
+
+    margin-bottom: 2rem;
+}
+
+.song-filter button {
+
+    background: rgba(
+        255,
+        255,
+        255,
+        .08
+    );
+
+    border: 1px solid rgba(
+        255,
+        255,
+        255,
+        .1
+    );
+
+    color: white;
+
+    padding: .8rem 1.4rem;
+
+    border-radius: 999px;
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.song-filter button:hover {
+
+    background:
+        var(--spotify-green);
+
+    transform:
+        translateY(-2px);
+}
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 1.5rem;
+}
+
+.song-card {
+
+    background: var(--card-bg);
+
+    border: 1px solid var(--card-border);
+
+    border-radius: 20px;
+
+    padding: 1.5rem;
+
+    transition: .3s;
+
+    width: 100%;
+
+    min-width: 0;
+
+    box-sizing: border-box;
+}
+
+.song-card:hover {
+    transform: translateY(-10px);
+}
+
+.rank {
+    color: var(--spotify-green);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.rank1 {
+    border: 2px solid gold;
+}
+
+.rank2 {
+    border: 2px solid silver;
+}
+
+.rank3 {
+    border: 2px solid #cd7f32;
+}
+
+/* GENRES */
+
+.genre-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.genre span {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.bar {
+    width: 100%;
+    height: 22px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 100px;
+}
+
+.fill-pop {
+    width: 85%;
+    background: var(--spotify-green);
+}
+
+.fill-hiphop {
+    width: 70%;
+    background: var(--spotify-purple);
+}
+
+.fill-rnb {
+    width: 55%;
+    background: var(--spotify-pink);
+}
+
+.fill-edm {
+    width: 40%;
+    background: var(--spotify-blue);
+}
+
+/* TIMELINE */
+
+.timeline {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 350px;
+}
+
+.month {
+    flex: 1;
+    border-radius: 15px 15px 0 0;
+    background: linear-gradient(
+        to top,
+        var(--spotify-green),
+        #5ff48d
+    );
+    position: relative;
+}
+
+.month span {
+    position: absolute;
+    bottom: -35px;
+    width: 100%;
+    text-align: center;
+}
+
+.jan {height:120px;}
+.feb {height:150px;}
+.mar {height:180px;}
+.apr {height:200px;}
+.may {height:160px;}
+.jun {height:220px;}
+.jul {height:260px;}
+.aug {height:300px;}
+.sep {height:250px;}
+.oct {height:320px;}
+.nov {height:280px;}
+.dec {height:340px;}
+
+/* PERSONALITY */
+
+.personality-card {
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        var(--spotify-purple),
+        var(--spotify-pink)
+    );
+    border-radius: 30px;
+    padding: 4rem;
+}
+
+.personality-card h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* ACHIEVEMENTS */
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 1.5rem;
+}
+
+.achievement {
+    background: var(--card-bg);
+    border-radius: 20px;
+    text-align: center;
+    padding: 2rem;
+    font-size: 1.1rem;
+}
+
+/* SHARE CARD */
+
+.share-card {
+
+    width: 90%;
+
+    max-width: 500px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        #1db954,
+        #159443
+    );
+
+    padding: 2rem;
+
+    border-radius: 30px;
+}
+
+.share-card button {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.share-card button:hover {
+    transform: scale(1.05);
+}
+
+/* ANIMATIONS */
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: .5;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: .5;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .overview {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .artist-showcase {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    main {
+        margin-left: 0;
+    }
+
+    .overview {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .artist-details h1 {
+        font-size: 2.5rem;
+    }
+
+    .personality-card h1 {
+        font-size: 2rem;
+    }
+
+    .timeline {
+        height: 250px;
+    }
+}
+.music-era-chart {
+
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+#musicEraBars {
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    width: fit-content;
+
+    max-width: 100%;
+
+    height: 600px;
+
+    gap: 6px;
+
+    margin: 0 auto;
+}
+
+.era-bar {
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.era-column {
+
+    width: clamp(20px, 3vw, 45px);
+
+    border-radius: 16px 16px 0 0;
+
+    background: linear-gradient(
+        to top,
+        #1db954,
+        #5ff48d
+    );
+
+    transition: .3s;
+}
+
+.era-column:hover {
+
+    transform: translateY(-10px);
+}
+
+.era-bar span {
+
+    margin-top: 15px;
+
+    font-weight: bold;
+
+    position: relative;
+
+    display: block;
+
+    text-align: center;
+}
+.era-bar:nth-child(odd) span {
+
+    top: 0;
+}
+
+.era-bar:nth-child(even) span {
+
+    top: 18px;
+}
+.era-tooltip {
+
+    position: absolute;
+
+    bottom: 110%;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #111;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    min-width: 220px;
+
+    max-width: 260px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transition: .25s;
+
+    z-index: 999;
+}
+.era-bar:first-child .era-tooltip,
+.era-bar:nth-child(2) .era-tooltip,
+.era-bar:nth-child(3) .era-tooltip {
+
+    left: 0;
+
+    transform: none;
+}
+
+.era-bar:last-child .era-tooltip,
+.era-bar:nth-last-child(2) .era-tooltip,
+.era-bar:nth-last-child(3) .era-tooltip {
+
+    left: auto;
+
+    right: 0;
+
+    transform: none;
+}
+.era-bar:hover .era-tooltip {
+
+    opacity: 1;
+}
+.tooltip-songs {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 6px 20px;
+
+    margin-top: 10px;
+}
+.wrapped-download-card {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    left: -99999px;
+
+top: 0;
+
+    width: 1080px;
+
+    height: 1920px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(236,72,153,.45),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at bottom left,
+            rgba(29,185,84,.45),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #050505,
+            #111827
+        );
+
+    color: white;
+
+    padding: 80px;
+
+    box-sizing: border-box;
+
+    font-family:
+        Inter,
+        Arial,
+        sans-serif;
+}
+
+.wrapped-download-card img {
+
+    width: 350px;
+
+    height: 350px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    margin-bottom: 60px;
+}
+
+.wrapped-download-card h1 {
+
+    font-size: 80px;
+}
+
+.wrapped-download-card h2 {
+
+    font-size: 60px;
+
+    margin-top: 80px;
+}
+
+.wrapped-download-card p {
+
+    font-size: 42px;
+
+    margin: 30px 0;
+}
+.wrapped-header {
+
+    color: #1db954;
+
+    font-size: 36px;
+
+    font-weight: 800;
+
+    letter-spacing: 6px;
+}
+
+.wrapped-year {
+
+    font-size: 220px;
+
+    font-weight: 900;
+
+    line-height: 1;
+
+    margin-top: 20px;
+
+    color: white;
+
+    text-align: left;
+}
+
+.wrapped-artist-container {
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-top: 50px;
+}
+
+.artist-glow {
+
+    position: absolute;
+
+    width: 520px;
+
+    height: 520px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(29,185,84,.7),
+            transparent 70%
+        );
+
+    filter: blur(60px);
+}
+
+#downloadArtistImage {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 420px;
+
+    height: 420px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 8px solid white;
+
+    box-shadow:
+        0 0 60px rgba(
+            29,
+            185,
+            84,
+            .4
+        );
+}
+
+.wrapped-artist-name {
+
+    margin-top: 40px;
+
+    text-align: center;
+
+    font-size: 80px;
+
+    font-weight: 900;
+}
+
+.wrapped-stats {
+
+    margin-top: 80px;
+
+    display: grid;
+
+    gap: 30px;
+}
+
+.wrapped-stat {
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:
+        blur(20px);
+
+    border:
+        1px solid rgba(
+            255,
+            255,
+            255,
+            .1
+        );
+
+    border-radius: 30px;
+
+    padding: 35px;
+}
+
+.wrapped-stat span {
+
+    display: block;
+
+    opacity: .7;
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+.wrapped-stat strong {
+
+    font-size: 48px;
+}
+
+.wrapped-footer {
+
+    position: absolute;
+
+    bottom: 80px;
+
+    left: 80px;
+
+    right: 80px;
+
+    text-align: center;
+
+    font-size: 34px;
+
+    opacity: .8;
+}
+@media (max-width: 768px) {
+
+    .songs-grid {
+
+        display: grid;
+
+        grid-template-columns: 1fr 1fr;
+
+        gap: 1rem;
+    }
+
+    .song-card {
+
+        width: 100%;
+
+        padding: 1rem;
+
+        overflow-wrap: break-word;
+
+        word-break: break-word;
+    }
+
+}
+@media (max-width: 768px) {
+
+    .top-artist-card {
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        text-align: center;
+
+        gap: 1rem;
+    }
+
+    .top-artist-image {
+
+        width: 100%;
+
+        max-width: 350px;
+    }
+
+    .top-artist-info {
+
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .top-artist-info h1 {
+
+        font-size: 2.5rem;
+
+        margin-top: .5rem;
+
+        word-break: break-word;
+    }
+
+    .artist-tag {
+
+        display: block;
+
+        margin-bottom: .5rem;
+    }
+
+}
+.share-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+#copyLinkCard {
+    background: #1db954;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#copyLinkCard:hover {
+    transform: translateY(-2px);
+}

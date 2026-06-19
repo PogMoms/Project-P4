@@ -1,0 +1,349 @@
+﻿<!DOCTYPE html>
+
+<!-- Geeft aan dat dit een HTML5 document is -->
+<html lang="en">
+
+<head>
+
+    <!-- Ondersteunt speciale tekens -->
+    <meta charset="UTF-8">
+
+    <!-- Compatibiliteit met oudere browsers -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Zorgt voor goede weergave op mobiele apparaten -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titel van de pagina -->
+    <title>Spotify - Library</title>
+
+    <!-- CSS voor navigatiebalk -->
+    <link href="Navbar.css" rel="stylesheet">
+
+    <!-- CSS voor Library pagina -->
+    <link href="Library.css" rel="stylesheet">
+
+    <!-- Font Awesome iconen -->
+    <script src="https://kit.fontawesome.com/d5b2540b36.js" crossorigin="anonymous"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigatiebalk -->
+    <nav class="navbar">
+
+        <ul class="navbar-nav">
+
+            <!-- Spotify logo -->
+            <li class="logo">
+
+                <a class="nav-link" href="./index.html">
+
+                    <img src="Resources/spotify.png" alt="Spotify">
+
+                    <span class="link-text">Spotify</span>
+
+                </a>
+
+            </li>
+
+            <!-- Home knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./index.html">
+
+                    <img src="icons/home.svg" alt="Home">
+
+                    <span class="link-text">Home</span>
+
+                </a>
+
+            </li>
+
+            <!-- Library knop (actieve pagina) -->
+            <li class="nav-item">
+
+                <a class="nav-link active" href="./Library.html">
+
+                    <img src="icons/library.svg" alt="Library">
+
+                    <span class="link-text">Library</span>
+
+                </a>
+
+            </li>
+
+            <!-- Wrapped knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./Wrapped.html">
+
+                    <img src="icons/about.svg" alt="Wrapped">
+
+                    <span class="link-text">Wrapped</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <!-- Introductie sectie -->
+        <section class="library-hero">
+
+            <div class="hero-content">
+
+                <!-- Label boven titel -->
+                <p class="hero-label">
+                    YOUR MUSIC COLLECTION
+                </p>
+
+                <!-- Hoofdtitel -->
+                <h1>
+                    Explore Your Library
+                </h1>
+
+                <!-- Beschrijving van de pagina -->
+                <p>
+                    Browse artists, discover songs,
+                    search your collection and enjoy
+                    your personal music archive.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Statistieken -->
+        <section class="stats">
+
+            <!-- Totaal aantal nummers -->
+            <div class="stat-card">
+
+                <h2 id="songCount">0</h2>
+
+                <span>Songs</span>
+
+            </div>
+
+            <!-- Aantal artiesten -->
+            <div class="stat-card">
+
+                <h2>13</h2>
+
+                <span>Artists</span>
+
+            </div>
+
+            <!-- Aantal genres -->
+            <div class="stat-card">
+
+                <h2>12</h2>
+
+                <span>Genres</span>
+
+            </div>
+
+            <!-- Fun statistiek -->
+            <div class="stat-card">
+
+                <h2>∞</h2>
+
+                <span>Vibes</span>
+
+            </div>
+
+        </section>
+
+        <!-- Zoekbalk -->
+        <section class="search-section">
+
+            <div class="search-container">
+
+                <!-- Zoek icoon -->
+                <i class="fas fa-search"></i>
+
+                <!-- Zoekveld -->
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search songs or artists..."
+                >
+
+                <!-- Knop om zoekveld leeg te maken -->
+                <button id="clearSearch">
+                    ✕
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Uitgelichte artiesten -->
+        <section
+            class="section"
+            id="featuredArtists">
+
+            <h2 class="section-title">
+                Featured Artists
+            </h2>
+
+            <div class="artists-grid">
+
+                <!-- Artiest kaart -->
+                <div
+                    class="artist-card"
+                    data-artist="TheWeeknd">
+
+                    <h3>The Weeknd</h3>
+
+                    <span>4 Songs</span>
+
+                </div>
+
+                <!-- Artiest kaart -->
+                <div
+                    class="artist-card"
+                    data-artist="Young Stunners">
+
+                    <h3>Young Stunners</h3>
+
+                    <span>4 Songs</span>
+
+                </div>
+
+                <!-- Artiest kaart -->
+                <div
+                    class="artist-card"
+                    data-artist="Charlie Puth">
+
+                    <h3>Charlie Puth</h3>
+
+                    <span>3 Songs</span>
+
+                </div>
+
+                <!-- Artiest kaart -->
+                <div
+                    class="artist-card"
+                    data-artist="Dua Lipa">
+
+                    <h3>Dua Lipa</h3>
+
+                    <span>3 Songs</span>
+
+                </div>
+
+                <!-- Artiest kaart -->
+                <div
+                    class="artist-card"
+                    data-artist="Billie Eilish">
+
+                    <h3>Billie Eilish</h3>
+
+                    <span>3 Songs</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Nummers sectie -->
+        <section class="section">
+
+            <div class="songs-header">
+
+                <!-- Titel van nummers overzicht -->
+                <h2
+                    class="section-title"
+                    id="songsTitle">
+
+                    All Songs
+
+                </h2>
+
+            </div>
+
+            <!-- Hier worden nummers dynamisch geladen -->
+            <div
+                id="songContainer"
+                class="song-grid">
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Muziekspeler onderaan pagina -->
+    <div class="bottom-player">
+
+        <!-- Voortgangsbalk van huidige nummer -->
+        <input
+            type="range"
+            name="range"
+            id="ProgressBar"
+            min="0"
+            max="100"
+            value="0"
+        >
+
+        <div class="player-content">
+
+            <!-- Informatie over huidig nummer -->
+            <div class="songinfo">
+
+                <!-- Albumcover -->
+                <img
+                    src=""
+                    width="45"
+                    alt=""
+                    id="gif"
+                >
+
+                <!-- Naam van huidig nummer -->
+                <span id="masterSongName">
+                    Select a song
+                </span>
+
+            </div>
+
+            <!-- Besturingsknoppen -->
+            <div class="controls">
+
+                <!-- Vorige nummer knop -->
+                <i
+                    class="fas fa-2x fa-step-backward"
+                    id="previous"
+                ></i>
+
+                <!-- Play/Pauze knop -->
+                <i
+                    class="far fa-2x fa-play-circle"
+                    id="masterPlay"
+                ></i>
+
+                <!-- Volgende nummer knop -->
+                <i
+                    class="fas fa-2x fa-step-forward"
+                    id="next"
+                ></i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JavaScript voor muziekspeler en filters -->
+    <script src="Library.js"></script>
+
+</body>
+
+</html>

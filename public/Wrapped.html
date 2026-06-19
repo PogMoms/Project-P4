@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<!-- Geeft aan dat dit een HTML5 document is -->
+
+<html lang="en">
+
+<head>
+
+    <!-- Ondersteunt speciale tekens -->
+    <meta charset="UTF-8">
+
+    <!-- Zorgt voor compatibiliteit met oudere browsers -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Zorgt ervoor dat de website goed schaalt op mobiele apparaten -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Titel die in het browsertabblad wordt getoond -->
+    <title>Spotify Wrapped 2026</title>
+
+    <!-- Laadt de CSS voor de navigatiebalk -->
+    <link href="Navbar.css" rel="stylesheet">
+    
+
+    <!-- Laadt de CSS voor de Wrapped pagina -->
+    <link href="Wrapped.css" rel="stylesheet">
+
+</head>
+
+<!-- Laadt html2canvas voor het maken van PNG screenshots -->
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<body>
+
+    <!-- Navigatiebalk -->
+    <nav class="navbar">
+
+        <!-- Lijst met navigatie-items -->
+        <ul class="navbar-nav">
+
+            <!-- Spotify logo -->
+            <li class="logo">
+
+                <a class="nav-link" href="./index.html">
+
+                    <!-- Spotify afbeelding -->
+                    <img src="Resources/spotify.png" alt="Spotify">
+
+                    <!-- Tekst naast het logo -->
+                    <span class="link-text">Spotify</span>
+
+                </a>
+
+            </li>
+
+            <!-- Home knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./index.html">
+
+                    <img src="icons/home.svg" alt="Home">
+
+                    <span class="link-text">Home</span>
+
+                </a>
+
+            </li>
+
+            <!-- Library knop -->
+            <li class="nav-item">
+
+                <a class="nav-link" href="./Library.html">
+
+                    <img src="icons/library.svg" alt="Library">
+
+                    <span class="link-text">Library</span>
+
+                </a>
+
+            </li>
+
+            <!-- Wrapped knop -->
+            <li class="nav-item">
+
+                <a class="nav-link active" href="./Wrapped.html">
+
+                    <img src="icons/about.svg" alt="Wrapped">
+
+                    <span class="link-text">Wrapped</span>
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <main>
+
+        <!-- Hero sectie bovenaan de pagina -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <!-- Jaar van de Wrapped -->
+                <p class="year">SPOTIFY WRAPPED 2026</p>
+
+                <!-- Hoofdtitel -->
+                <h1>Your Year In Music</h1>
+
+                <!-- Beschrijving -->
+                <p class="hero-subtitle">
+                    Discover your listening habits, favourite artists,
+                    top songs and personal music personality.
+                </p>
+
+                <!-- Startknop -->
+                <button class="hero-btn" id="startWrapped">
+                    Start Exploring
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Overzicht statistieken -->
+        <section class="overview">
+
+            <!-- Luisterminuten kaart -->
+            <div class="stat-card">
+
+                <h2 id="minutesCounter">
+                    --
+                </h2>
+
+                <span>
+                    Minutes Listened
+                </span>
+
+            </div>
+
+            <!-- Muziektijdperk kaart -->
+            <div class="stat-card">
+
+                <h2 id="musicEraCounter">
+                    --
+                </h2>
+
+                <span>
+                    Your Music Era
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Top artiest sectie -->
+        <section class="section">
+
+            <h2 class="section-title">
+                Your Top Artist
+            </h2>
+
+            <div class="top-artist-card">
+
+                <!-- Afbeelding van favoriete artiest -->
+                <img
+                    id="topArtistImage"
+                    class="top-artist-image"
+                    src=""
+                    alt="Artist"
+                >
+
+                <div class="top-artist-info">
+
+                    <!-- Label voor top artiest -->
+                    <span class="artist-tag">
+                        MOST LISTENED ARTIST
+                    </span>
+
+                    <!-- Naam van artiest -->
+                    <h1 id="topArtistName">
+                        Loading...
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Top songs sectie -->
+        <section class="section">
+
+            <!-- Filterknoppen -->
+            <div class="song-filter">
+
+                <button data-limit="5">
+                    Top 5
+                </button>
+
+                <button data-limit="10">
+                    Top 10
+                </button>
+
+                <button data-limit="20">
+                    Top 20
+                </button>
+
+            </div>
+
+            <h2 class="section-title">
+                Top Songs
+            </h2>
+
+            <!-- Container voor nummers -->
+            <div
+                class="songs-grid"
+                id="topSongsContainer"
+            >
+
+                <div class="song-card">
+                    Loading songs...
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Music Era grafiek -->
+        <section class="section">
+
+            <section class="section">
+
+                <h2 class="section-title">
+                    Music Era
+                </h2>
+
+                <!-- Container voor grafiek -->
+                <div class="music-era-chart">
+
+                    <div id="musicEraBars"></div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- Persoonlijkheid sectie -->
+        <section class="section personality">
+
+            <h2 class="section-title">
+                Listening Personality
+            </h2>
+
+            <div class="personality-card">
+
+                <!-- Persoonlijkheid titel -->
+                <h1 id="personalityType">
+                    Loading...
+                </h1>
+
+                <!-- Persoonlijkheid beschrijving -->
+                <p id="personalityDescription">
+                    Calculating your listening style...
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Achievements sectie -->
+        <section class="section">
+
+            <h2 class="section-title">
+                Achievements
+            </h2>
+
+            <div class="achievement-grid">
+
+                <!-- Achievement 1 -->
+                <div class="achievement">
+                    🔥 Streak Master
+                </div>
+
+                <!-- Achievement 2 -->
+                <div class="achievement">
+                    🎧 1000+ Songs Played
+                </div>
+
+                <!-- Achievement 3 -->
+                <div class="achievement">
+                    🌙 Night Owl
+                </div>
+
+                <!-- Achievement 4 -->
+                <div class="achievement">
+                    💎 Top Listener
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Share Wrapped sectie -->
+        <section class="section">
+
+            <h2 class="section-title-share">
+                Share Your Wrapped
+            </h2>
+
+            <!-- Hier wordt de share card geladen -->
+            <div
+                class="share-card"
+                id="shareCard"
+            >
+
+                <h1>
+                    Loading Wrapped...
+                </h1>
+
+            </div>
+
+        </section>
+
+        <!-- Verborgen downloadkaart voor PNG export -->
+        <div
+            id="downloadableWrapped"
+            class="wrapped-download-card"
+        >
+
+            <!-- Titel van Wrapped -->
+            <div class="wrapped-header">
+                SPOTIFY WRAPPED
+            </div>
+
+            <!-- Jaar -->
+            <div class="wrapped-year">
+                2026
+            </div>
+
+            <!-- Artiest afbeelding -->
+            <div class="wrapped-artist-container">
+
+                <div class="artist-glow"></div>
+
+                <img
+                    id="downloadArtistImage"
+                    crossorigin="anonymous"
+                    src=""
+                    alt=""
+                >
+
+            </div>
+
+            <!-- Naam artiest -->
+            <div
+                id="downloadArtist"
+                class="wrapped-artist-name"
+            ></div>
+
+            <!-- Statistieken -->
+            <div class="wrapped-stats">
+
+                <div class="wrapped-stat">
+
+                    <span>TOP SONG</span>
+
+                    <strong
+                        id="downloadSong"
+                    ></strong>
+
+                </div>
+
+                <div class="wrapped-stat">
+
+                    <span>MUSIC ERA</span>
+
+                    <strong
+                        id="downloadEra"
+                    ></strong>
+
+                </div>
+
+                <div class="wrapped-stat">
+
+                    <span>PERSONALITY</span>
+
+                    <strong
+                        id="downloadPersonality"
+                    ></strong>
+
+                </div>
+
+            </div>
+
+            <!-- Gebruikersnaam -->
+            <div
+                id="downloadUserName"
+                class="wrapped-footer"
+            ></div>
+
+        </div>
+
+    </main>
+
+    <!-- Laadt JavaScript voor Spotify Wrapped -->
+    <script src="Wrapped.js"></script>
+
+</body>
+
+</html>
